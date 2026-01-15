@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Love! 🎂💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* --- Reset & Base --- */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif;}
+body {background-color:#f4f0f8; color:#333; transition: 0.3s;}
+body.dark-mode {background-color:#1b1b2f; color:#f4f0f8;}
+a {text-decoration:none; color:inherit;}
+
+/* --- Navbar --- */
+nav {
+  position: sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1rem 2rem;
+  background: rgba(30,0,60,0.7);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #c79fff;
+}
+
+nav .logo {font-weight:700; font-size:1.5rem; color:#fff;}
+nav ul {
+  list-style:none;
+  display:flex;
+  gap:2rem;
+  transition: all 0.3s ease;
+}
+nav ul li {
+  cursor:pointer; 
+  padding-bottom:5px;
+  color:#f4f0f8;
+  position:relative;
+  transition: transform 0.2s;
+}
+nav ul li:hover {transform: scale(1.1);}
+nav ul li.active::after {
+  content:'';
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:#c79fff;
+}
+nav .dark-mode-toggle {display:flex; align-items:center; gap:0.3rem; cursor:pointer; padding:0.3rem 0.8rem; border:1px solid #fff; border-radius:5px; transition:0.3s; color:#fff;}
+nav .dark-mode-toggle:hover {background: rgba(255,255,255,0.2);}
+
+/* --- Burger Icon --- */
+.burger {display:none; flex-direction:column; cursor:pointer; gap:5px;}
+.burger div {width:25px; height:3px; background:#fff; transition: all 0.3s ease;}
+
+/* --- Sections --- */
+section {padding:3rem 2rem; display:none; position:relative;}
+section.active {display:block;}
+
+/* --- Home --- */
+.home-content {display:flex; flex-wrap:wrap; align-items:center; gap:2rem;}
+.home-text {flex:1; min-width:300px;}
+.home-text h1 {color:#c79fff; font-size:2rem; margin-bottom:1rem; overflow:hidden; border-right:0.15em solid #c79fff; white-space:nowrap;}
+.home-text p {font-size:1.1rem; line-height:1.6;}
+
+/* --- Carousel --- */
+.carousel {flex:1; min-width:300px; position:relative; overflow:hidden; border-radius:10px;}
+.carousel img {width:100%; display:block; transition: transform 0.5s ease; cursor:pointer;}
+.carousel .arrow {position:absolute; top:50%; transform:translateY(-50%); font-size:2rem; color:#fff; background: rgba(0,0,0,0.3); padding:0.2rem 0.5rem; cursor:pointer; border-radius:5px; user-select:none;}
+.carousel .prev {left:10px;}
+.carousel .next {right:10px;}
+
+/* --- Messages --- */
+.messages-container {text-align:center;}
+.message-icon {font-size:3rem; color:#c79fff; cursor:pointer; transition: transform 0.2s;}
+.message-icon:hover {transform: scale(1.2);}
+.message-text {margin-top:1rem; font-size:1.1rem; line-height:1.5; animation:fadeIn 1.5s ease;}
+@keyframes fadeIn {from{opacity:0; transform: translateY(20px);} to{opacity:1; transform:translateY(0);}}
+
+/* --- Modal --- */
+.modal {position:fixed; top:0; left:0; width:100%; height:100%; display:none; justify-content:center; align-items:center; background: rgba(0,0,0,0.6); z-index:2000;}
+.modal-content {background:#f4f0f8; color:#333; padding:2rem; border-radius:10px; max-width:500px; width:90%; text-align:center; position:relative;}
+body.dark-mode .modal-content {background:#3a2c4f; color:#f4f0f8;}
+.close-modal {position:absolute; top:10px; right:15px; font-size:1.5rem; cursor:pointer; color:#c79fff;}
+
+/* --- Gallery --- */
+.gallery {column-count:3; column-gap:1rem;}
+.gallery-item {break-inside:avoid; margin-bottom:1rem; cursor:pointer; border-radius:10px; overflow:hidden; transition: transform 0.3s;}
+.gallery-item img {width:100%; display:block;}
+.gallery-item:hover {transform: scale(1.03);}
+
+/* --- Responsive --- */
+@media(max-width:768px){
+  nav ul{position:absolute; top:60px; left:-100%; flex-direction:column; gap:1rem; background: rgba(30,0,60,0.95); width:100%; padding:1rem 0; transition:0.3s;}
+  nav ul.show{left:0;}
+  .burger{display:flex;}
+  .home-content{flex-direction:column;}
+  .carousel img{height:200px;}
+  .gallery{column-count:1;}
+}
+
+/* --- Typewriter Animation --- */
+@keyframes typing {from {width:0;} to {width:100%;}}
+@keyframes blink {50% {border-color:transparent;}}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">HBday🎂💜</div>
+  <ul id="navLinks">
+    <li class="active" onclick="showSection('home', this)">Home</li>
+    <li onclick="showSection('messages', this)">Messages</li>
+    <li onclick="showSection('gallery', this)">Gallery</li>
+    <li class="dark-mode-toggle" onclick="toggleDarkMode()"><span id="modeIcon">🌙</span> Dark Mode</li>
+  </ul>
+  <div class="burger" id="burger">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="active">
+  <div class="home-content">
+    <div class="carousel" id="carousel">
+      <span class="arrow prev" onclick="prevSlide()">&#10094;</span>
+      <span class="arrow next" onclick="nextSlide()">&#10095;</span>
+      <img src="1.jfif" class="slide" style="display:block;">
+      <img src="2.jfif" class="slide">
+      <img src="1.jfif" class="slide">
+    </div>
+    <div class="home-text">
+      <h1 id="typewriter"></h1>
+      <p>This formal purple-themed website now features a carousel. Click any image to view it in a modal. Navigate through Home, Messages, and Gallery sections, or toggle Dark Mode using the moon icon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Messages Section (simpler previous version) -->
+<section id="messages">
+  <div class="messages-container">
+    <span class="message-icon" onclick="openModal()">💌</span>
+    <div class="message-text">
+      <p>Click the icon to see your birthday message. 🎉</p>
+      <p>Make this section interactive with your personalized notes!</p>
+    </div>
+  </div>
+</section>
+
+<!-- Modal for Messages -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <h2>Happy Birthday!</h2>
+    <p>Wishing you a wonderful day filled with joy, love, and beautiful memories. May your year ahead be as amazing as you are!</p>
+  </div>
+</div>
+
+<!-- Gallery Section -->
+<section id="gallery">
+  <div class="gallery">
+    <div class="gallery-item" onclick="viewImage(this)"><img src="1.jfif"></div>
+    <div class="gallery-item" onclick="viewImage(this)"><img src="2.jfif"></div>
+    <div class="gallery-item" onclick="viewImage(this)"><img src="https://picsum.photos/300/450?random=3"></div>
+    <div class="gallery-item" onclick="viewImage(this)"><img src="https://picsum.photos/300/600?random=4"></div>
+    <div class="gallery-item" onclick="viewImage(this)"><img src="https://picsum.photos/300/350?random=5"></div>
+  </div>
+</section>
+
+<!-- Image Modal for Home & Gallery -->
+<div class="modal" id="imageModal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeImageModal()">&times;</span>
+    <img id="modalImage" src="" style="width:100%; border-radius:10px;">
+  </div>
+</div>
+
+<script>
+// --- Navigation & Burger ---
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', ()=>{navLinks.classList.toggle('show');});
+
+function showSection(sectionId, el){
+  document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(sectionId).classList.add('active');
+  // active underline
+  document.querySelectorAll('nav ul li').forEach(li=>li.classList.remove('active'));
+  if(el) el.classList.add('active');
+  if(navLinks.classList.contains('show')) navLinks.classList.remove('show'); // Close menu on click
+}
+
+// --- Dark Mode ---
+function toggleDarkMode(){
+  document.body.classList.toggle('dark-mode');
+  document.getElementById('modeIcon').textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+}
+
+// --- Messages Modal ---
+const modal = document.getElementById('modal');
+function openModal(){ modal.style.display='flex'; }
+function closeModal(){ modal.style.display='none'; }
+
+// --- Image Modal ---
+const imageModal = document.getElementById('imageModal');
+const modalImage = document.getElementById('modalImage');
+function viewImage(el){
+  modalImage.src = el.querySelector('img') ? el.querySelector('img').src : el.src;
+  imageModal.style.display='flex';
+}
+function closeImageModal(){ imageModal.style.display='none'; }
+window.onclick = function(event){
+  if(event.target === modal) closeModal();
+  if(event.target === imageModal) closeImageModal();
+}
+
+// --- Carousel ---
+let currentSlide = 0;
+const slides = document.querySelectorAll('#carousel .slide');
+function showSlide(idx){
+  slides.forEach((s,i)=>s.style.display=(i===idx)?'block':'none');
+}
+function nextSlide(){ currentSlide = (currentSlide+1)%slides.length; showSlide(currentSlide);}
+function prevSlide(){ currentSlide = (currentSlide-1+slides.length)%slides.length; showSlide(currentSlide);}
+setInterval(nextSlide, 4000); // auto slide
+
+// --- Typewriter loop ---
+const typewriterText = "Welcome to My Website";
+const typewriterEl = document.getElementById('typewriter');
+let idx=0, forward=true;
+function typeWriterLoop(){
+  if(forward){
+    idx++; 
+    if(idx>typewriterText.length){forward=false; setTimeout(typeWriterLoop,800); return;}
+  } else {
+    idx--;
+    if(idx<0){forward=true; setTimeout(typeWriterLoop,300); return;}
+  }
+  typewriterEl.innerHTML = typewriterText.slice(0,idx) + '|';
+  setTimeout(typeWriterLoop,100);
+}
+typeWriterLoop();
+</script>
+</body>
+</html>
